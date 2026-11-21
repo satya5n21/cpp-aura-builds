@@ -1,0 +1,35 @@
+# Build output (any project)
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Vendored / downloaded dependencies
+third_party/
+_deps/
+*.zip
+*.tar.gz
+
+# Compiled binaries
+*.exe
+*.dll
+*.a
+*.lib
+*.obj
+*.o
+*.pdb
+
+# Runtime captures
+# *_shot.png
+screenshots/
+
+# Editor / OS
+.vscode/
+.vs/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
