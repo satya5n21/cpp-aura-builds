@@ -17,6 +17,20 @@ cmake --build build
 .\build\aurora.exe --shot 10    # save aurora_shot.png after 10 s and exit
 ```
 
+### Recording a demo video
+
+```powershell
+.\build\aurora.exe --record aurora.mp4                # 1920x1080, 42 s
+.\build\aurora.exe --record aurora-v.mp4 --vertical   # 1080x1920 for Shorts / Reels / TikTok
+# options: --seconds N   --ffmpeg C:\path\to\ffmpeg.exe
+```
+
+Record mode plays a scripted demo (strokes, a vortex, a wall, palette and view
+changes, captions) at a fixed 60 Hz timestep, renders each frame offscreen and
+pipes it into FFmpeg, so the video is frame-perfect no matter how fast the PC
+is. Before recording it benchmarks the solver with no encoder running; that
+median ms/frame is the number shown in the video.
+
 raylib 5.5 comes from the official prebuilt package in
 `third_party/raylib-5.5_win64_mingw-w64/`; if that folder is missing, CMake
 builds raylib from source instead. The exe is statically linked, so it runs

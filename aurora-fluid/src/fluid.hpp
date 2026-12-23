@@ -44,6 +44,7 @@ public:
                float radius, float strength);
     void swirl(float x, float y, float speed, float radius);
     void paint_solid(float x, float y, float radius, bool make_solid);
+    void clear_solids();  // remove all user-drawn walls (keeps the border)
 
     [[nodiscard]] int width() const noexcept { return W_; }
     [[nodiscard]] int height() const noexcept { return H_; }

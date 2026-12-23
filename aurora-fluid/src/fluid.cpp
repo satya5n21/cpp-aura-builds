@@ -304,6 +304,12 @@ void Fluid::swirl(float x, float y, float speed, float radius) {
     }
 }
 
+void Fluid::clear_solids() {
+    for (int j = 1; j <= H_; ++j)
+        for (int i = 1; i <= W_; ++i) solid_[idx(i, j)] = 0;
+    masks_dirty_ = true;
+}
+
 void Fluid::paint_solid(float x, float y, float radius, bool make_solid) {
     const Box bx = brush_box(x, y, radius, W_, H_);
     const float r2 = radius * radius;

@@ -1,6 +1,6 @@
 # cpp-aura-builds
 
-**"AI can't write good C++."** This repo is an experiment in proving otherwise.
+**"Who said AI can't write good C++."** This repo is an experiment in proving otherwise.
 
 Each folder is a self-contained, visually interactive C++ project written with an
 AI coding assistant. The bar for every project:

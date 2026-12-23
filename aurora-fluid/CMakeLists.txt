@@ -51,4 +51,8 @@ endif()
 if(MINGW)
   # Self-contained exe: no libstdc++/libgcc DLLs needed next to it.
   target_link_options(aurora PRIVATE -static)
+  # Win64 only guarantees 16-byte stack alignment, but GCC's AVX code may
+  # spill with 32-byte aligned moves (GCC bug 54412) -> random segfaults
+  # with -march=native. Make the assembler emit unaligned moves instead.
+  target_compile_options(aurora PRIVATE -Wa,-muse-unaligned-vector-move)
 endif()
